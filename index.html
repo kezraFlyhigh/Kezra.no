@@ -1,125 +1,454 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nb">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kezra</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kezra – billige reiser og folk som prøver</title>
+<meta name="claude:search" content="Forside for Kezra med Wayline-reiseplanlegger. Mørk, leken side med rosa og turkis neon, veivelger-kort og et flysøk der man skriver avreiseland, velger flyplass, datoer og valuta og sendes videre til Skyscanner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15121C;--surface:#221D2B;--line:#3A3346;--field:#4A4356;--ink:#F6F1E9;--muted:#B9B1C4;--soft:#D9D2E2;--pink:#FF5FA2;--teal:#3FE0C5;--paper:#F6F1E9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,footer{scroll-margin-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+a{color:var(--teal)}a:hover{color:#8FF0DE}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0}
+.pill{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;cursor:pointer;border:0;font:inherit;font-weight:700}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(21,18,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2E2838}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{display:block;background:var(--paper);border-radius:14px;padding:4px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--pink);transition:transform .2s}
+.logo:hover{transform:rotate(2deg) scale(1.04)}
+.logo img{display:block;height:48px;width:auto}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px;border-radius:999px}
+.menu a:hover{background:#2A2433;color:var(--ink)}
+.menu a.cta{background:var(--teal);color:var(--bg);font-weight:700;padding:12px 20px;margin-left:6px}
+
+/* hero */
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(21,18,28,.92) 0%,rgba(21,18,28,.75) 45%,rgba(21,18,28,.15) 100%),url(images/hero-bg.png) center/cover no-repeat}
+.hero .wrap{width:100%;padding-top:80px;padding-bottom:80px}
+.tag{margin:0 0 18px;display:inline-block;background:var(--pink);color:var(--bg);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(44px,6vw,84px);line-height:1.08;max-width:760px}
+.hero h1 span{color:var(--teal)}
+.lead{margin:24px 0 0;font-size:19px;line-height:1.55;color:var(--soft);max-width:560px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.btn-pink{background:var(--pink);color:var(--bg);font-size:17px;padding:16px 28px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn-pink:hover{color:var(--bg);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-ghost{color:var(--ink);font-size:17px;padding:14px 26px;border:2px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.scribble{font-family:Caveat,cursive;font-size:30px;color:var(--teal);transform:rotate(-6deg);display:inline-block}
+
+/* veivalg */
+section.pad{padding-top:96px;padding-bottom:96px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:36px}
+.h2{font-size:clamp(36px,4vw,56px);line-height:1.08}
+.sub{margin:0;font-size:17px;color:var(--muted);max-width:420px;line-height:1.5}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:24px;padding:28px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.card h3{margin:0;font-size:24px}
+.card p{margin:0;font-size:16px;line-height:1.5}
+.card .go{margin-top:auto;font-weight:700;font-size:16px}
+.card.dark{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.card.dark p{color:var(--muted)}.card.dark .go{color:var(--pink)}
+.card.big{grid-column:span 2;grid-row:span 2;min-height:420px;justify-content:space-between;gap:24px;background:var(--teal);color:var(--bg);border-radius:28px;padding:36px}
+.card.big h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,4vw,54px);line-height:1.08}
+.card.big .go{display:inline-block;margin-top:24px;background:var(--bg);color:var(--ink);padding:14px 24px;border-radius:999px;font-size:17px}
+.card.pink{background:var(--pink);color:var(--bg)}
+.card.sun{background:#FFD447;color:var(--bg)}
+.kicker{margin:0 0 8px;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.badge{background:var(--bg);color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+
+/* wayline */
+#reise{background:var(--paper);color:var(--bg)}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.split>*{flex:1 1 420px;min-width:0}
+.steps{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.step{display:flex;gap:18px;align-items:flex-start;background:#fff;border:2px solid var(--bg);border-radius:20px;padding:20px;box-shadow:5px 5px 0 var(--teal)}
+.step:nth-child(2){box-shadow:5px 5px 0 var(--pink)}
+.step.on{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--teal)}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--teal);font-family:Anton,Impact,sans-serif;font-size:24px;display:flex;align-items:center;justify-content:center}
+.step:nth-child(2) .num{color:var(--pink)}
+.step h3{margin:0;font-size:20px}.step p{margin:4px 0 0;font-size:16px;line-height:1.5;color:#4A4453}
+form.search{background:var(--bg);color:var(--ink);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label,legend{font-size:14px;font-weight:500;color:var(--soft)}
+legend{margin-bottom:8px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=date],select{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--field);background:var(--surface);color:var(--ink);width:100%;color-scheme:dark}
+select:disabled{opacity:.55}
+.hint{font-size:13px;color:var(--muted)}.hint.warn{color:#FF8FBF}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid var(--field);font-size:15px;cursor:pointer}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:700}
+.chip.p input:checked+span{background:var(--pink);border-color:var(--pink)}
+.chip input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.sky{display:block;text-align:center;background:var(--teal);color:var(--bg);font-size:18px;padding:16px 24px;transition:transform .15s}
+.sky:hover{color:var(--bg);transform:scale(1.02)}
+.sky[aria-disabled=true]{opacity:.5;pointer-events:none}
+.small{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+/* filosofi */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cols .n{margin:0;font-family:Anton,Impact,sans-serif;font-size:48px;color:var(--pink)}
+.cols div:nth-child(2) .n{color:var(--teal)}
+.cols h3{margin:6px 0 10px;font-size:20px;letter-spacing:1.5px;text-transform:uppercase}
+.cols p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+
+/* party */
+.party{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(21,18,28,.94) 0%,rgba(21,18,28,.8) 50%,rgba(21,18,28,.3) 100%),url(images/party-bg.png) center/cover no-repeat}
+.party .wrap{width:100%;padding-top:72px;padding-bottom:72px}
+.party h2{font-size:clamp(34px,4vw,54px);line-height:1.1;max-width:640px}
+.party h2 span{color:var(--pink)}
+.btn-paper{background:var(--paper);color:var(--bg);font-size:17px;padding:15px 26px;box-shadow:4px 4px 0 var(--pink)}
+.btn-paper:hover{color:var(--bg)}
+
+/* footer */
+footer{background:#0E0C13;border-top:1px solid #2E2838}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;padding-top:56px;padding-bottom:40px}
+.fcols>div{flex:1 1 200px;display:flex;flex-direction:column;gap:10px}
+.fcols>div:first-child{flex:1 1 320px}
+.fcols h4{margin:0 0 4px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+.fcols a{text-decoration:none;font-size:15px}
+.fbar{border-top:1px solid #2E2838;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:32px}
+.fbar p{margin:0;font-size:13px;color:#A39BAE;line-height:1.5}
+.pig{font-size:13px;font-weight:700;text-decoration:none;color:#FF8FBF}
+
+@media (max-width:860px){
+  .doors{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .card.big,.card.pink{grid-column:auto;grid-row:auto;min-height:0}
+  .cols{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .grid2{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .wrap{padding-left:20px;padding-right:20px}
+  .menu a{padding:10px}
+}
+@media (prefers-reduced-motion: reduce){.card,.logo,.btn-pink,.sky{transition:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
 
-    <!-- NAV -->
-    <nav>
-        <div class="nav-inner">
-            <div class="logo">
-                <img src="images/logo.png" alt="Kezra">
-            </div>
-            <ul>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="booknow.html">Book Now</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-            <div class="nav-icons">
-                <a href="#" aria-label="Facebook">f</a>
-                <a href="#" aria-label="LinkedIn">in</a>
-            </div>
-        </div>
-    </nav>
+<header>
+  <nav class="wrap" aria-label="Hovedmeny">
+    <a href="#top" class="logo" aria-label="Kezra – til toppen"><img src="images/logo.png" alt="Kezra"></a>
+    <div class="menu">
+      <a href="#reise">Reise</a>
+      <a href="#om">Slik tenker vi</a>
+      <a href="#kezra">Om Kezra</a>
+      <a href="sammen.html">Sammen</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#reise" class="cta">Finn billig fly</a>
+    </div>
+  </nav>
+</header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="container">
-                <p class="label">Welcome</p>
-                <h1>We have no clue on what we're doing, and you'll get to experience here.</h1>
-                <p class="subtext">That's why this the place to hang.</p>
-            </div>
-        </div>
-    </section>
+<main>
+<section id="top" class="hero">
+  <div class="wrap">
+    <p class="tag">Hei! Velkommen inn</p>
+    <h1 class="display">Vi aner ikke hva vi driver med. <span>Men vi gjør det sammen.</span></h1>
+    <p class="lead">Billige reiser og et liv der vi skaper kunnskap med AI. Velg hvor du vil – vi peker vei.</p>
+    <div class="row" style="margin-top:34px">
+      <a href="#reise" class="pill btn-pink">Planlegg en tur →</a>
+      <a href="#veivalg" class="pill btn-ghost">Hva finnes her?</a>
+      <span class="scribble" aria-hidden="true">← start her!</span>
+    </div>
+  </div>
+</section>
 
-    <!-- SECTION 2 - DRUGS -->
-    <section class="section-drugs">
-        <div class="text-side">
-            <h2>We do drugs in our freetime and recommend that you don't.</h2>
-            <p>Drugs is a crutch, a feeling, a focus, an outer force that we put into our body. Some of the senses it bring is so strong it has the ability to take your life away.
-It affects families, relationships, work and your body and brain. If you ain't in a place in life where you really need change so badly that you take it, don't take it. And hey, if you only do it to keep on your feet and expand as a human - don't let me stop you.</p>
-            <a href="#" class="btn">Learn More</a>
-        </div>
-        <div class="image-side">
-            <img src="images/laptop.jpg" alt="">
-        </div>
-    </section>
+<section id="veivalg" class="wrap pad">
+  <div class="head">
+    <h2 class="display h2">Hvor vil du i dag?</h2>
+    <p class="sub">Fire dører. Velg én – du kan alltid komme tilbake hit.</p>
+  </div>
+  <div class="doors">
+    <a href="#reise" class="card big">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        <span class="badge">Mest brukt</span>
+      </div>
+      <div>
+        <p class="kicker">Wayline · Reise</p>
+        <h3>Fly først.<br>Så en seng i hver by.</h3>
+        <p style="margin-top:16px;font-size:18px;max-width:440px">Finn billigste eller raskeste fly, og deretter hotell, hostel og ting å gjøre – på tre steg.</p>
+        <span class="go">Start reisen →</span>
+      </div>
+    </a>
+    <a href="#om" class="card dark">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="#FF5FA2"/></svg>
+      <h3>Slik tenker vi</h3>
+      <p>Planlegging, konsultasjon og restaurering – på vår måte.</p>
+      <span class="go">Les mer →</span>
+    </a>
+    <a href="#kezra" class="card dark">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 13c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M8 21h8"/></svg>
+      <h3>Om Kezra</h3>
+      <p>Hvem står bak, og hvorfor prøver og feiler vi så mye?</p>
+      <span class="go">Bli kjent →</span>
+    </a>
+    <a href="sammen.html" class="card sun">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 3 1 5 5 0 0 1 3-1h2a5 5 0 0 1 5 5v2"/></svg>
+      <h3>Sammen</h3>
+      <p>Om å se hverandre og sjekke inn. Prøv vennenettet.</p>
+      <span class="go">Bli med →</span>
+    </a>
+    <a href="#kontakt" class="card pink">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      <h3>Si hei</h3>
+      <p>Samarbeid, tips til reisemål eller bare en hilsen.</p>
+      <span class="go">Kontakt oss →</span>
+    </a>
+  </div>
+</section>
 
-    <!-- SECTION 3 - COLUMNS -->
-    <section class="section-columns">
-        <div class="container">
-            <div class="columns-grid">
-                <div class="column">
-                    <p class="num">01</p>
-                    <h3>PLANNING</h3>
-                    <p>In Kezra I strive to put myself in situations and press record. It leads to a lot of cutting and clipping afterwards to create a product that I share online. But I believe it's worth the effort.</p>
-                </div>
-                <div class="column">
-                    <p class="num">02</p>
-                    <h3>CONSULTATION</h3>
-                    <p>Too consult with different sides of yourself all you need to do is find different things to do. Teach a part of you to paint, a part to structure, a part to socialize, a part to cook food, a part to train - anything.</p>
-                </div>
-                <div class="column">
-                    <p class="num">03</p>
-                    <h3>RESTORATION</h3>
-                    <p>Where others restore and rebuild, we discover where to head to next, what to cook, how to make girls smile and guys grin. We're on this earth to do better, so lets do.</p>
-                </div>
-            </div>
-            <a href="services.html" class="btn">View Services</a>
-        </div>
-    </section>
+<section id="reise">
+  <div class="wrap pad split">
+    <div>
+      <p class="kicker" style="color:#C2185B">Wayline</p>
+      <h2 class="display h2">Reis billig på tre steg</h2>
+      <div class="steps">
+        <div class="step on" id="step1"><span class="num">1</span><div><h3>Fly</h3><p>Finn og book flyet på Skyscanner – billigst eller raskest.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Seng</h3><p>Velg hotell på Agoda eller hostel på Hostelworld i hver by.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Gjøre</h3><p>Finn turer og aktiviteter på GetYourGuide for dagene du er der.</p></div></div>
+      </div>
+    </div>
 
-    <!-- SECTIONS 4+5 - PARTY HOUSE -->
-    <section class="section-party">
-        <div class="container">
-            <div class="party-layout">
-                <div class="party-left">
-                    <h2 class="party-headline">Over 34 years of combined: <br>
-                        experience &amp; expertise <br>
-                        trying &amp; failing  <br>
-                        learning &amp; overcoming</h2>
-                    <h3 class="party-sub">Overcoming</h3>
-                    <p>As you've learned by now, what you expect of yourself and what others expect of you are two different things. That's why our food, our trips and our sperm is the best.</p>
-                    <p style="opacity:0.6; font-style:italic; margin-bottom: 28px;">&mdash; CEO Kezra AS</p>
-                    <a href="booknow.html" class="btn">Book an Appointment</a>
-                </div>
-                <div class="party-right">
-                    <img src="images/group.jpg" alt="">
-                </div>
-            </div>
+    <form class="search" id="search" onsubmit="return false">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="margin:0;font-size:24px">Steg 1: Finn fly</h3>
+        <span class="scribble" style="font-size:26px" aria-hidden="true">tar 30 sek!</span>
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label for="home">Avreiseland</label>
+          <input id="home" type="text" list="home-countries" autocomplete="off" placeholder="F.eks. Norge eller España">
+          <datalist id="home-countries"></datalist>
+          <span class="hint warn" id="homeHint" hidden>Ingen treff ennå. Prøv f.eks. Norge, Norway eller Deutschland.</span>
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-left">
-                <img src="images/logo.png" alt="Kezra">
-                <p>Paragraphs are the main building blocks of web pages. To change what this one says, just double-click here or hit Edit text. You can change the style here, too.</p>
-                <div class="footer-social">
-                    <a href="#" aria-label="Facebook">f</a>
-                    <a href="#" aria-label="LinkedIn">in</a>
-                </div>
-            </div>
-            <div class="footer-right">
-                <ul>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="booknow.html">Book Now</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-copyright">Copyright &copy; All Rights Reserved</div>
+        <div class="f">
+          <label for="from">Flyplass</label>
+          <select id="from" disabled><option value="">Velg flyplass</option></select>
+          <span class="hint" id="fromHint">Velg et land først.</span>
         </div>
-    </footer>
+        <div class="f">
+          <label for="out">Utreise</label>
+          <input id="out" type="date">
+        </div>
+        <div class="f">
+          <label for="back">Hjemreise (valgfri)</label>
+          <input id="back" type="date">
+          <span class="hint warn" id="backHint" hidden>Hjemreisen er før utreisen, så det søkes én vei.</span>
+        </div>
+        <div class="f">
+          <label for="pax">Reisende</label>
+          <select id="pax"></select>
+        </div>
+        <div class="f">
+          <label for="dest">Land (valgfritt)</label>
+          <select id="dest"><option value="">Hvor som helst i verdensdelen</option></select>
+        </div>
+      </div>
 
+      <fieldset>
+        <legend>Hvor i verden?</legend>
+        <div class="chips" id="regions"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hva er viktigst?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="sort" value="cheapest" checked><span>Billigst</span></label>
+          <label class="chip"><input type="radio" name="sort" value="fastest"><span>Raskest</span></label>
+          <label class="chip"><input type="checkbox" id="flex"><span>Fleksible datoer (hele måneden)</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="curBox" hidden>
+        <legend>Vis priser i</legend>
+        <div class="chips" id="curChips"></div>
+      </fieldset>
+
+      <a id="sky" class="pill sky" href="#" target="_blank" rel="noopener" aria-disabled="true">Finn fly på Skyscanner →</a>
+      <p class="small" id="skyHint">Velg land, flyplass og utreisedato først.</p>
+      <p class="small">Har du allerede fly? <a href="https://reise.kezra.no/stays">Hopp til steg 2: overnatting</a></p>
+    </form>
+  </div>
+</section>
+
+<section id="om" class="wrap pad">
+  <h2 class="display h2" style="margin-bottom:32px">Slik tenker vi</h2>
+  <div class="cols">
+    <div><p class="n">01</p><h3>Planlegging</h3><p>Vi setter oss selv i situasjoner og trykker record. Det blir mye klipping etterpå, men produktet vi deler er verdt innsatsen.</p></div>
+    <div><p class="n">02</p><h3>Konsultasjon</h3><p>Vil du bli kjent med flere sider av deg selv? Finn nye ting å gjøre. Lær en del av deg å male, en å strukturere, en å lage mat – hva som helst.</p></div>
+    <div><p class="n">03</p><h3>Restaurering</h3><p>Der andre restaurerer og bygger opp igjen, finner vi ut hvor vi skal videre og hva vi skal lage til middag. Vi er her for å gjøre det bedre.</p></div>
+  </div>
+</section>
+
+<section id="kezra" class="party">
+  <div class="wrap">
+    <h2 class="display">Over 34 år med kombinert prøving &amp; feiling, <span>læring &amp; overvinning.</span></h2>
+    <p class="lead" style="margin-bottom:28px">Det du forventer av deg selv og det andre forventer av deg er to forskjellige ting. Vi velger det første.</p>
+    <a href="#kontakt" class="pill btn-paper">Bli med på neste tur →</a>
+  </div>
+</section>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap fcols">
+    <div>
+      <span class="logo" style="display:inline-block;align-self:flex-start;transform:rotate(-2deg)"><img src="images/logo.png" alt="Kezra" style="height:40px"></span>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--muted);max-width:380px">Kezra er et lite hjørne av internett for billige reiser og folk som prøver, feiler og lærer. Laget i Trondheim.</p>
+    </div>
+    <div>
+      <h4>Utforsk</h4>
+      <a href="#reise">Reise med Wayline</a>
+      <a href="#om">Slik tenker vi</a>
+      <a href="#kezra">Om Kezra</a>
+      <a href="sammen.html">Sammen</a>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="mailto:unqu0ersx@mozmail.com">unqu0ersx@mozmail.com</a>
+    </div>
+  </div>
+  <div class="wrap fbar">
+    <p style="max-width:720px">Wayline sender deg videre til Skyscanner, Agoda, Hostelworld og GetYourGuide for å søke og booke. Noen lenker er affiliate-lenker: vi kan få en liten provisjon, uten at det koster deg noe ekstra.</p>
+    <div style="display:flex;align-items:center;gap:20px">
+      <a class="pig" href="https://github.com/kezraFlyhigh/Pig-game">Spill Pig-spillet →</a>
+      <p>© 2026 Kezra</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DEPARTURES = [{"c":"AL","n":"Albania","a":[["TIA","Tirana"]],"l":"Shqipëria","no":"Albania","k":["Albania","Shqipëria","Shqipëri"],"$":"ALL"},{"c":"AR","n":"Argentina","a":[["BUE","Buenos Aires (all airports)"],["EZE","Buenos Aires Ezeiza"],["COR","Córdoba"]],"l":"Argentina","no":"Argentina","k":["Argentina"],"$":"ARS"},{"c":"AU","n":"Australia","a":[["SYD","Sydney"],["MEL","Melbourne"],["BNE","Brisbane"],["PER","Perth"],["ADL","Adelaide"],["OOL","Gold Coast"],["CNS","Cairns"]],"l":"Australia","no":"Australia","k":["Australia"],"$":"AUD"},{"c":"AT","n":"Austria","a":[["VIE","Vienna"],["SZG","Salzburg"],["INN","Innsbruck"]],"l":"Österreich","no":"Østerrike","k":["Østerrike","Österreich","Austria"],"$":"EUR"},{"c":"BE","n":"Belgium","a":[["BRU","Brussels"],["CRL","Brussels Charleroi"]],"l":"België","no":"Belgia","k":["Belgia","België","Belgique","Belgien","Belgium"],"$":"EUR"},{"c":"BR","n":"Brazil","a":[["SAO","São Paulo (all airports)"],["GRU","São Paulo Guarulhos"],["RIO","Rio de Janeiro (all airports)"],["GIG","Rio de Janeiro Galeão"],["BSB","Brasília"]],"l":"Brasil","no":"Brasil","k":["Brasil","Brazil"],"$":"BRL"},{"c":"BG","n":"Bulgaria","a":[["SOF","Sofia"],["VAR","Varna"]],"l":"България","no":"Bulgaria","k":["Bulgaria","България"],"$":"BGN"},{"c":"CA","n":"Canada","a":[["YTO","Toronto (all airports)"],["YYZ","Toronto Pearson"],["YVR","Vancouver"],["YMQ","Montreal (all airports)"],["YUL","Montreal Trudeau"],["YYC","Calgary"],["YEG","Edmonton"],["YOW","Ottawa"],["YHZ","Halifax"]],"l":"Canada","no":"Canada","k":["Canada"],"$":"CAD"},{"c":"CL","n":"Chile","a":[["SCL","Santiago"]],"l":"Chile","no":"Chile","k":["Chile"],"$":"CLP"},{"c":"CN","n":"China","a":[["BJS","Beijing (all airports)"],["PEK","Beijing Capital"],["SHA","Shanghai (all airports)"],["PVG","Shanghai Pudong"],["CAN","Guangzhou"],["SZX","Shenzhen"],["CTU","Chengdu"]],"l":"中国","no":"Kina","k":["Kina","中国","Zhongguo","China"],"$":"CNY"},{"c":"CO","n":"Colombia","a":[["BOG","Bogotá"],["MDE","Medellín"]],"l":"Colombia","no":"Colombia","k":["Colombia"],"$":"COP"},{"c":"HR","n":"Croatia","a":[["ZAG","Zagreb"],["SPU","Split"],["DBV","Dubrovnik"]],"l":"Hrvatska","no":"Kroatia","k":["Kroatia","Hrvatska","Croatia"],"$":"EUR"},{"c":"CY","n":"Cyprus","a":[["LCA","Larnaca"],["PFO","Paphos"]],"l":"Κύπρος","no":"Kypros","k":["Kypros","Κύπρος","Kıbrıs","Cyprus"],"$":"EUR"},{"c":"CZ","n":"Czech Republic","a":[["PRG","Prague"]],"l":"Česko","no":"Tsjekkia","k":["Tsjekkia","Česko","Česká republika","Czech Republic"],"$":"CZK"},{"c":"DK","n":"Denmark","a":[["CPH","Copenhagen"],["BLL","Billund"],["AAL","Aalborg"]],"l":"Danmark","no":"Danmark","k":["Danmark","Denmark"],"$":"DKK"},{"c":"EG","n":"Egypt","a":[["CAI","Cairo"]],"l":"مصر","no":"Egypt","k":["Egypt","مصر","Misr"],"$":"EGP"},{"c":"EE","n":"Estonia","a":[["TLL","Tallinn"]],"l":"Eesti","no":"Estland","k":["Estland","Eesti","Estonia"],"$":"EUR"},{"c":"FI","n":"Finland","a":[["HEL","Helsinki"],["OUL","Oulu"],["RVN","Rovaniemi"]],"l":"Suomi","no":"Finland","k":["Finland","Suomi"],"$":"EUR"},{"c":"FR","n":"France","a":[["PAR","Paris (all airports)"],["CDG","Paris Charles de Gaulle"],["ORY","Paris Orly"],["NCE","Nice"],["LYS","Lyon"],["MRS","Marseille"],["TLS","Toulouse"],["BOD","Bordeaux"],["NTE","Nantes"]],"l":"France","no":"Frankrike","k":["Frankrike","France"],"$":"EUR"},{"c":"DE","n":"Germany","a":[["BER","Berlin"],["FRA","Frankfurt"],["MUC","Munich"],["HAM","Hamburg"],["DUS","Düsseldorf"],["CGN","Cologne Bonn"],["STR","Stuttgart"],["HAJ","Hanover"],["NUE","Nuremberg"]],"l":"Deutschland","no":"Tyskland","k":["Tyskland","Deutschland","Germany"],"$":"EUR"},{"c":"GR","n":"Greece","a":[["ATH","Athens"],["SKG","Thessaloniki"],["HER","Heraklion"],["RHO","Rhodes"]],"l":"Ελλάδα","no":"Hellas","k":["Hellas","Ελλάδα","Ellada","Greece"],"$":"EUR"},{"c":"HK","n":"Hong Kong","a":[["HKG","Hong Kong"]],"l":"香港","no":"Hongkong","k":["Hongkong","香港","Hong Kong"],"$":"HKD"},{"c":"HU","n":"Hungary","a":[["BUD","Budapest"]],"l":"Magyarország","no":"Ungarn","k":["Ungarn","Magyarország","Hungary"],"$":"HUF"},{"c":"IS","n":"Iceland","a":[["KEF","Reykjavik Keflavik"]],"l":"Ísland","no":"Island","k":["Island","Ísland","Iceland"],"$":"ISK"},{"c":"IN","n":"India","a":[["DEL","Delhi"],["BOM","Mumbai"],["BLR","Bengaluru"],["MAA","Chennai"],["HYD","Hyderabad"],["CCU","Kolkata"],["COK","Kochi"],["GOI","Goa"]],"l":"भारत","no":"India","k":["India","भारत","Bharat"],"$":"INR"},{"c":"ID","n":"Indonesia","a":[["CGK","Jakarta"],["DPS","Bali Denpasar"]],"l":"Indonesia","no":"Indonesia","k":["Indonesia"],"$":"IDR"},{"c":"IE","n":"Ireland","a":[["DUB","Dublin"],["ORK","Cork"],["SNN","Shannon"],["NOC","Knock"]],"l":"Éire","no":"Irland","k":["Irland","Éire","Ireland"],"$":"EUR"},{"c":"IL","n":"Israel","a":[["TLV","Tel Aviv"]],"l":"ישראל","no":"Israel","k":["Israel","ישראל","Yisra'el"],"$":"ILS"},{"c":"IT","n":"Italy","a":[["ROM","Rome (all airports)"],["FCO","Rome Fiumicino"],["MIL","Milan (all airports)"],["MXP","Milan Malpensa"],["VCE","Venice"],["NAP","Naples"],["BLQ","Bologna"],["FLR","Florence"],["PSA","Pisa"],["CTA","Catania"],["PMO","Palermo"],["TRN","Turin"],["BRI","Bari"]],"l":"Italia","no":"Italia","k":["Italia","Italy"],"$":"EUR"},{"c":"JP","n":"Japan","a":[["TYO","Tokyo (all airports)"],["NRT","Tokyo Narita"],["HND","Tokyo Haneda"],["OSA","Osaka (all airports)"],["KIX","Osaka Kansai"],["NGO","Nagoya"],["FUK","Fukuoka"],["CTS","Sapporo"]],"l":"日本","no":"Japan","k":["Japan","日本","Nihon","Nippon"],"$":"JPY"},{"c":"KE","n":"Kenya","a":[["NBO","Nairobi"]],"l":"Kenya","no":"Kenya","k":["Kenya"],"$":"KES"},{"c":"LV","n":"Latvia","a":[["RIX","Riga"]],"l":"Latvija","no":"Latvia","k":["Latvia","Latvija"],"$":"EUR"},{"c":"LT","n":"Lithuania","a":[["VNO","Vilnius"],["KUN","Kaunas"]],"l":"Lietuva","no":"Litauen","k":["Litauen","Lietuva","Lithuania"],"$":"EUR"},{"c":"LU","n":"Luxembourg","a":[["LUX","Luxembourg"]],"l":"Lëtzebuerg","no":"Luxembourg","k":["Luxembourg","Lëtzebuerg"],"$":"EUR"},{"c":"MY","n":"Malaysia","a":[["KUL","Kuala Lumpur"],["PEN","Penang"]],"l":"Malaysia","no":"Malaysia","k":["Malaysia"],"$":"MYR"},{"c":"MT","n":"Malta","a":[["MLA","Malta"]],"l":"Malta","no":"Malta","k":["Malta"],"$":"EUR"},{"c":"MX","n":"Mexico","a":[["MEX","Mexico City"],["CUN","Cancún"],["GDL","Guadalajara"],["MTY","Monterrey"]],"l":"México","no":"Mexico","k":["Mexico","México"],"$":"MXN"},{"c":"MA","n":"Morocco","a":[["CMN","Casablanca"],["RAK","Marrakech"]],"l":"المغرب","no":"Marokko","k":["Marokko","المغرب","Al-Maghrib","Maroc","Morocco"],"$":"MAD"},{"c":"NL","n":"Netherlands","a":[["AMS","Amsterdam"],["EIN","Eindhoven"],["RTM","Rotterdam"]],"l":"Nederland","no":"Nederland","k":["Nederland","Netherlands"],"$":"EUR"},{"c":"NZ","n":"New Zealand","a":[["AKL","Auckland"],["WLG","Wellington"],["CHC","Christchurch"],["ZQN","Queenstown"]],"l":"Aotearoa","no":"New Zealand","k":["New Zealand","Aotearoa"],"$":"NZD"},{"c":"NG","n":"Nigeria","a":[["LOS","Lagos"],["ABV","Abuja"]],"l":"Nigeria","no":"Nigeria","k":["Nigeria"],"$":"NGN"},{"c":"NO","n":"Norway","a":[["OSL","Oslo"],["TRF","Sandefjord Torp"],["BGO","Bergen"],["TRD","Trondheim"],["SVG","Stavanger"],["TOS","Tromsø"],["EVE","Harstad/Narvik Evenes"],["BOO","Bodø"],["AES","Ålesund"],["KRS","Kristiansand"],["HAU","Haugesund"],["MOL","Molde"],["KSU","Kristiansund"],["BDU","Bardufoss"],["ALF","Alta"],["KKN","Kirkenes"],["LYR","Longyearbyen"]],"l":"Norge","no":"Norge","k":["Norge","Noreg","Norway"],"$":"NOK"},{"c":"PK","n":"Pakistan","a":[["KHI","Karachi"],["LHE","Lahore"],["ISB","Islamabad"]],"l":"پاکستان","no":"Pakistan","k":["Pakistan","پاکستان"],"$":"PKR"},{"c":"PE","n":"Peru","a":[["LIM","Lima"]],"l":"Perú","no":"Peru","k":["Peru","Perú"],"$":"PEN"},{"c":"PH","n":"Philippines","a":[["MNL","Manila"],["CEB","Cebu"]],"l":"Pilipinas","no":"Filippinene","k":["Filippinene","Pilipinas","Philippines"],"$":"PHP"},{"c":"PL","n":"Poland","a":[["WAW","Warsaw"],["KRK","Krakow"],["GDN","Gdansk"],["WRO","Wroclaw"],["KTW","Katowice"],["POZ","Poznan"]],"l":"Polska","no":"Polen","k":["Polen","Polska","Poland"],"$":"PLN"},{"c":"PT","n":"Portugal","a":[["LIS","Lisbon"],["OPO","Porto"],["FAO","Faro"],["FNC","Madeira"]],"l":"Portugal","no":"Portugal","k":["Portugal"],"$":"EUR"},{"c":"QA","n":"Qatar","a":[["DOH","Doha"]],"l":"قطر","no":"Qatar","k":["Qatar","قطر"],"$":"QAR"},{"c":"RO","n":"Romania","a":[["OTP","Bucharest"],["CLJ","Cluj-Napoca"]],"l":"România","no":"Romania","k":["Romania","România"],"$":"RON"},{"c":"SA","n":"Saudi Arabia","a":[["RUH","Riyadh"],["JED","Jeddah"]],"l":"السعودية","no":"Saudi-Arabia","k":["Saudi-Arabia","السعودية","As-Saʿūdiyyah","Saudi Arabia"],"$":"SAR"},{"c":"RS","n":"Serbia","a":[["BEG","Belgrade"]],"l":"Србија","no":"Serbia","k":["Serbia","Србија","Srbija"],"$":"RSD"},{"c":"SG","n":"Singapore","a":[["SIN","Singapore"]],"l":"Singapura","no":"Singapore","k":["Singapore","Singapura","新加坡"],"$":"SGD"},{"c":"SK","n":"Slovakia","a":[["BTS","Bratislava"]],"l":"Slovensko","no":"Slovakia","k":["Slovakia","Slovensko"],"$":"EUR"},{"c":"SI","n":"Slovenia","a":[["LJU","Ljubljana"]],"l":"Slovenija","no":"Slovenia","k":["Slovenia","Slovenija"],"$":"EUR"},{"c":"ZA","n":"South Africa","a":[["JNB","Johannesburg"],["CPT","Cape Town"],["DUR","Durban"]],"l":"South Africa","no":"Sør-Afrika","k":["Sør-Afrika","South Africa","Suid-Afrika"],"$":"ZAR"},{"c":"KR","n":"South Korea","a":[["SEL","Seoul (all airports)"],["ICN","Seoul Incheon"],["PUS","Busan"]],"l":"대한민국","no":"Sør-Korea","k":["Sør-Korea","대한민국","Hanguk","South Korea"],"$":"KRW"},{"c":"ES","n":"Spain","a":[["MAD","Madrid"],["BCN","Barcelona"],["AGP","Málaga"],["PMI","Palma de Mallorca"],["ALC","Alicante"],["VLC","Valencia"],["SVQ","Seville"],["BIO","Bilbao"],["TFS","Tenerife South"],["LPA","Gran Canaria"],["IBZ","Ibiza"]],"l":"España","no":"Spania","k":["Spania","España","Spain"],"$":"EUR"},{"c":"SE","n":"Sweden","a":[["STO","Stockholm (all airports)"],["ARN","Stockholm Arlanda"],["GOT","Gothenburg"],["MMX","Malmö"]],"l":"Sverige","no":"Sverige","k":["Sverige","Sweden"],"$":"SEK"},{"c":"CH","n":"Switzerland","a":[["ZRH","Zurich"],["GVA","Geneva"],["BSL","Basel"]],"l":"Schweiz","no":"Sveits","k":["Sveits","Schweiz","Suisse","Svizzera","Switzerland"],"$":"CHF"},{"c":"TW","n":"Taiwan","a":[["TPE","Taipei"]],"l":"臺灣","no":"Taiwan","k":["Taiwan","臺灣"],"$":"TWD"},{"c":"TH","n":"Thailand","a":[["BKK","Bangkok Suvarnabhumi"],["DMK","Bangkok Don Mueang"],["HKT","Phuket"],["CNX","Chiang Mai"]],"l":"ประเทศไทย","no":"Thailand","k":["Thailand","ประเทศไทย","Prathet Thai"],"$":"THB"},{"c":"TR","n":"Turkey","a":[["IST","Istanbul"],["SAW","Istanbul Sabiha Gökçen"],["AYT","Antalya"],["ADB","Izmir"],["ESB","Ankara"]],"l":"Türkiye","no":"Tyrkia","k":["Tyrkia","Türkiye","Turkey"],"$":"TRY"},{"c":"AE","n":"United Arab Emirates","a":[["DXB","Dubai"],["AUH","Abu Dhabi"]],"l":"الإمارات","no":"De forente arabiske emirater","k":["De forente arabiske emirater","الإمارات","Al-Imarat","United Arab Emirates"],"$":"AED"},{"c":"GB","n":"United Kingdom","a":[["LON","London (all airports)"],["LHR","London Heathrow"],["LGW","London Gatwick"],["STN","London Stansted"],["LTN","London Luton"],["MAN","Manchester"],["BHX","Birmingham"],["EDI","Edinburgh"],["GLA","Glasgow"],["BRS","Bristol"],["NCL","Newcastle"],["LPL","Liverpool"],["LBA","Leeds Bradford"],["BFS","Belfast"],["EMA","East Midlands"],["ABZ","Aberdeen"]],"l":"United Kingdom","no":"Storbritannia","k":["Storbritannia","United Kingdom"],"$":"GBP"},{"c":"US","n":"United States","a":[["NYC","New York (all airports)"],["JFK","New York JFK"],["EWR","Newark"],["LGA","New York LaGuardia"],["LAX","Los Angeles"],["SFO","San Francisco"],["CHI","Chicago (all airports)"],["ORD","Chicago O'Hare"],["MIA","Miami"],["ATL","Atlanta"],["DFW","Dallas Fort Worth"],["IAH","Houston"],["WAS","Washington (all airports)"],["BOS","Boston"],["SEA","Seattle"],["DEN","Denver"],["LAS","Las Vegas"],["MCO","Orlando"],["PHX","Phoenix"],["PHL","Philadelphia"],["MSP","Minneapolis"],["DTW","Detroit"],["SAN","San Diego"],["HNL","Honolulu"]],"l":"United States","no":"USA","k":["USA","United States"],"$":"USD"},{"c":"UY","n":"Uruguay","a":[["MVD","Montevideo"]],"l":"Uruguay","no":"Uruguay","k":["Uruguay"],"$":"UYU"},{"c":"VN","n":"Vietnam","a":[["SGN","Ho Chi Minh City"],["HAN","Hanoi"],["DAD","Da Nang"]],"l":"Việt Nam","no":"Vietnam","k":["Vietnam","Việt Nam"],"$":"VND"}];
+const COUNTRIES = [{"c":"ES","n":"Spain","r":"europe"},{"c":"PT","n":"Portugal","r":"europe"},{"c":"FR","n":"France","r":"europe"},{"c":"IT","n":"Italy","r":"europe"},{"c":"DE","n":"Germany","r":"europe"},{"c":"NL","n":"Netherlands","r":"europe"},{"c":"GB","n":"United Kingdom","r":"europe"},{"c":"IE","n":"Ireland","r":"europe"},{"c":"GR","n":"Greece","r":"europe"},{"c":"HR","n":"Croatia","r":"europe"},{"c":"CZ","n":"Czech Republic","r":"europe"},{"c":"HU","n":"Hungary","r":"europe"},{"c":"AT","n":"Austria","r":"europe"},{"c":"PL","n":"Poland","r":"europe"},{"c":"DK","n":"Denmark","r":"europe"},{"c":"SE","n":"Sweden","r":"europe"},{"c":"NO","n":"Norway","r":"europe"},{"c":"IS","n":"Iceland","r":"europe"},{"c":"TR","n":"Turkey","r":"europe"},{"c":"BE","n":"Belgium","r":"europe"},{"c":"CH","n":"Switzerland","r":"europe"},{"c":"FI","n":"Finland","r":"europe"},{"c":"EE","n":"Estonia","r":"europe"},{"c":"LV","n":"Latvia","r":"europe"},{"c":"LT","n":"Lithuania","r":"europe"},{"c":"SI","n":"Slovenia","r":"europe"},{"c":"ME","n":"Montenegro","r":"europe"},{"c":"AL","n":"Albania","r":"europe"},{"c":"BA","n":"Bosnia and Herzegovina","r":"europe"},{"c":"RS","n":"Serbia","r":"europe"},{"c":"RO","n":"Romania","r":"europe"},{"c":"BG","n":"Bulgaria","r":"europe"},{"c":"TH","n":"Thailand","r":"asia"},{"c":"VN","n":"Vietnam","r":"asia"},{"c":"ID","n":"Indonesia","r":"asia"},{"c":"JP","n":"Japan","r":"asia"},{"c":"KR","n":"South Korea","r":"asia"},{"c":"MY","n":"Malaysia","r":"asia"},{"c":"SG","n":"Singapore","r":"asia"},{"c":"PH","n":"Philippines","r":"asia"},{"c":"KH","n":"Cambodia","r":"asia"},{"c":"LA","n":"Laos","r":"asia"},{"c":"IN","n":"India","r":"asia"},{"c":"LK","n":"Sri Lanka","r":"asia"},{"c":"NP","n":"Nepal","r":"asia"},{"c":"AE","n":"United Arab Emirates","r":"asia"},{"c":"TW","n":"Taiwan","r":"asia"},{"c":"CN","n":"China","r":"asia"},{"c":"HK","n":"Hong Kong","r":"asia"},{"c":"JO","n":"Jordan","r":"asia"},{"c":"IL","n":"Israel","r":"asia"},{"c":"GE","n":"Georgia","r":"asia"},{"c":"UZ","n":"Uzbekistan","r":"asia"},{"c":"MN","n":"Mongolia","r":"asia"},{"c":"US","n":"United States","r":"north-america"},{"c":"CA","n":"Canada","r":"north-america"},{"c":"MX","n":"Mexico","r":"north-america"},{"c":"CR","n":"Costa Rica","r":"north-america"},{"c":"GT","n":"Guatemala","r":"north-america"},{"c":"PA","n":"Panama","r":"north-america"},{"c":"BZ","n":"Belize","r":"north-america"},{"c":"NI","n":"Nicaragua","r":"north-america"},{"c":"CU","n":"Cuba","r":"north-america"},{"c":"CO","n":"Colombia","r":"south-america"},{"c":"PE","n":"Peru","r":"south-america"},{"c":"AR","n":"Argentina","r":"south-america"},{"c":"BR","n":"Brazil","r":"south-america"},{"c":"CL","n":"Chile","r":"south-america"},{"c":"EC","n":"Ecuador","r":"south-america"},{"c":"BO","n":"Bolivia","r":"south-america"},{"c":"UY","n":"Uruguay","r":"south-america"},{"c":"MA","n":"Morocco","r":"africa"},{"c":"ZA","n":"South Africa","r":"africa"},{"c":"EG","n":"Egypt","r":"africa"},{"c":"KE","n":"Kenya","r":"africa"},{"c":"TZ","n":"Tanzania","r":"africa"},{"c":"NA","n":"Namibia","r":"africa"},{"c":"GH","n":"Ghana","r":"africa"},{"c":"TN","n":"Tunisia","r":"africa"},{"c":"RW","n":"Rwanda","r":"africa"},{"c":"ZM","n":"Zambia","r":"africa"},{"c":"AU","n":"Australia","r":"oceania"},{"c":"NZ","n":"New Zealand","r":"oceania"},{"c":"FJ","n":"Fiji","r":"oceania"}];
+const REGIONS = [["europe","Europa"],["asia","Asia"],["north-america","Nord-Amerika"],["south-america","Sør-Amerika"],["africa","Afrika"],["oceania","Oseania"]];
+const plain = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const matchDeparture = (text) => {
+  const q = plain(text);
+  if (!q) return undefined;
+  const exact = DEPARTURES.find((d) => d.c.toLowerCase() === q || d.k.some((n) => plain(n) === q));
+  if (exact) return exact;
+  const starts = DEPARTURES.filter((d) => d.k.some((n) => plain(n).startsWith(q)));
+  return starts.length === 1 ? starts[0] : undefined;
+};
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, text) => { const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; };
+
+const state = { dep: null, from: "", region: "europe", dest: "", eur: false };
+
+// fill static lists
+DEPARTURES.forEach((d) => d.k.forEach((v) => $("home-countries").append(el("option", { value: v, label: v === d.n ? d.no : d.n }))));
+for (let i = 1; i <= 8; i++) $("pax").append(el("option", { value: i }, i + (i === 1 ? " voksen" : " voksne")));
+REGIONS.forEach(([id, name]) => {
+  const l = el("label", { className: "chip p" });
+  const inp = el("input", { type: "radio", name: "region", value: id, checked: id === state.region });
+  inp.addEventListener("change", () => { state.region = id; state.dest = ""; fillDest(); update(); });
+  l.append(inp, el("span", {}, name));
+  $("regions").append(l);
+});
+
+function fillDest() {
+  const s = $("dest");
+  s.replaceChildren(el("option", { value: "" }, "Hvor som helst i verdensdelen"));
+  COUNTRIES.filter((c) => c.r === state.region).forEach((c) => s.append(el("option", { value: c.c }, c.n)));
+  s.value = state.dest;
+}
+fillDest();
+
+function fillAirports() {
+  const s = $("from");
+  const d = state.dep;
+  s.replaceChildren(el("option", { value: "" }, d ? "Velg flyplass i " + d.no : "Velg flyplass"));
+  if (d) d.a.forEach(([code, label]) => s.append(el("option", { value: code }, label + " (" + code + ")")));
+  s.disabled = !d;
+  s.value = state.from;
+  $("fromHint").hidden = !!d;
+}
+
+function fillCurrency() {
+  const box = $("curBox"), chips = $("curChips");
+  const d = state.dep;
+  box.hidden = !d;
+  chips.replaceChildren();
+  if (!d) return;
+  const local = d["$"];
+  const opts = local === "EUR" ? [["EUR", "EUR (valutaen i " + d.no + ")"]] : [[local, local + " – " + d.no], ["EUR", "EUR – generell"]];
+  opts.forEach(([code, text]) => {
+    const l = el("label", { className: "chip" });
+    const inp = el("input", { type: "radio", name: "cur", value: code, checked: code === currency() });
+    inp.addEventListener("change", () => { state.eur = code === "EUR"; update(); });
+    l.append(inp, el("span", {}, text));
+    chips.append(l);
+  });
+}
+const currency = () => (!state.dep || state.eur ? "EUR" : state.dep["$"]);
+
+// same link format as Wayline (src/lib/trip-links.ts), plus currency
+const skyDate = (iso) => iso.slice(2).replaceAll("-", "");
+function skyscannerUrl() {
+  const out = $("out").value, back = $("back").value;
+  if (!state.from || !out) return null;
+  const sort = document.querySelector("input[name=sort]:checked").value;
+  const whole = $("flex").checked;
+  const hasReturn = !!back && back >= out;
+  let path = state.dest ? `flights/${state.from.toLowerCase()}/${state.dest.toLowerCase()}/` : `flights-from/${state.from.toLowerCase()}/`;
+  const p = new URLSearchParams();
+  if (whole && sort === "cheapest") {
+    p.set("oym", skyDate(out).slice(0, 4));
+    if (hasReturn) p.set("iym", skyDate(back).slice(0, 4));
+  } else {
+    path += skyDate(out) + "/";
+    if (hasReturn) path += skyDate(back) + "/";
+  }
+  p.set("adultsv2", $("pax").value);
+  p.set("rtn", hasReturn ? "1" : "0");
+  p.set("sortby", sort);
+  p.set("currency", currency());
+  return `https://www.skyscanner.net/transport/${path}?${p}`;
+}
+
+function update() {
+  const back = $("back").value, out = $("out").value;
+  $("backHint").hidden = !(back && out && back < out);
+  if (out) $("back").min = out;
+  const url = skyscannerUrl();
+  const a = $("sky");
+  a.textContent = "Finn fly på Skyscanner (" + currency() + ") →";
+  if (url) { a.href = url; a.removeAttribute("aria-disabled"); $("skyHint").hidden = true; }
+  else {
+    a.href = "#"; a.setAttribute("aria-disabled", "true"); $("skyHint").hidden = false;
+    $("skyHint").textContent = !state.dep ? "Velg avreiseland først." : !state.from ? "Velg flyplass." : "Velg utreisedato.";
+  }
+}
+
+$("home").addEventListener("input", (e) => {
+  const text = e.target.value;
+  const next = matchDeparture(text) || null;
+  $("homeHint").hidden = !(text.trim() && !next);
+  if (next && state.dep && next.c === state.dep.c) return;
+  state.dep = next;
+  state.from = next && next.a.length === 1 ? next.a[0][0] : "";
+  state.eur = false;
+  fillAirports(); fillCurrency(); update();
+});
+$("home").addEventListener("blur", () => { if (state.dep) $("home").value = state.dep.no; });
+$("from").addEventListener("change", (e) => { state.from = e.target.value; update(); });
+$("dest").addEventListener("change", (e) => { state.dest = e.target.value; update(); });
+["out", "back", "pax", "flex"].forEach((id) => $(id).addEventListener("change", update));
+document.querySelectorAll("input[name=sort]").forEach((r) => r.addEventListener("change", update));
+$("sky").addEventListener("click", () => { document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("on", i === 1)); });
+update();
+</script>
 </body>
 </html>
