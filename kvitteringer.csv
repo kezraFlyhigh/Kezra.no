@@ -1,0 +1,5 @@
+# Kvitteringslogg for kezra.no/gi – gaver Kezra selv har gitt
+# Én rad per gave. Skill feltene med semikolon (;). Beløp i hele kroner.
+# type: ut = gave til organisasjon
+# kvittering: sti til fila i kvitteringer-mappen, f.eks. kvitteringer/2027-01-leger-uten-grenser.pdf
+dato;type;mottaker;belop;kvittering

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gi videre – Kezra</title>
+<meta name="claude:search" content="Side på Kezra der 99 prosent (egentlig alt) av det du gir går til humanitære organisasjoner og regnskog, med de 20 landene på IRCs Emergency Watchlist 2027, en kalkulator som viser hvor pengene går, og direkte lenker til organisasjonene. Mørk og leken neonstil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15121C;--surface:#221D2B;--line:#3A3346;--ink:#F6F1E9;--muted:#B9B1C4;--soft:#D9D2E2;--pink:#FF5FA2;--teal:#3FE0C5;--sun:#FFD447;--paper:#F6F1E9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}a:hover{color:#8FF0DE}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1.08}
+.h2{font-size:clamp(36px,4vw,56px)}
+.kicker{margin:0 0 10px;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.pill{display:inline-block;text-decoration:none;font:inherit;font-weight:700;border-radius:999px;cursor:pointer;border:0}
+section.pad{padding-top:96px;padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:860px){.wrap{padding-left:20px;padding-right:20px}section.pad{padding-top:64px;padding-bottom:64px}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(21,18,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2E2838}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{display:block;background:var(--paper);border-radius:14px;padding:4px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--pink)}
+.logo img{display:block;height:48px;width:auto}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px;border-radius:999px}
+.menu a:hover{background:#2A2433;color:var(--ink)}
+.menu a[aria-current]{background:var(--sun);color:var(--bg);font-weight:700}
+</style>
+<header>
+  <nav class="wrap" aria-label="Hovedmeny">
+    <a href="index.html" class="logo" aria-label="Kezra – til forsiden"><img src="images/logo.png" alt="Kezra"></a>
+    <div class="menu">
+      <a href="index.html">← Forsiden</a>
+      <a href="#best">Hva hjelper mest</a>
+      <a href="#hvor">Hvor går pengene</a>
+      <a href="#land">De 20 landene</a>
+      <a href="#org">Organisasjonene</a>
+      <a href="#logg">Mine gaver</a>
+      <a href="#top" aria-current="page">Gi videre</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<style>
+.hero{background:radial-gradient(circle at 80% 40%,#2E2440 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero h1{font-size:clamp(46px,6vw,88px)}
+.hero h1 span{color:var(--sun)}
+.lead{margin:22px 0 0;font-size:20px;color:var(--soft);max-width:580px}
+.tag{display:inline-block;margin:0 0 18px;background:var(--sun);color:var(--bg);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.b-sun{background:var(--sun);color:var(--bg);font-size:17px;padding:16px 28px;box-shadow:4px 4px 0 var(--ink)}
+.b-sun:hover{color:var(--bg)}
+.b-ghost{color:var(--ink);font-size:17px;padding:14px 26px;border:2px solid var(--ink)}
+.b-ghost:hover{background:var(--ink);color:var(--bg)}
+.big{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:32px}
+.big .n{font-family:Anton,Impact,sans-serif;font-size:clamp(90px,12vw,170px);line-height:.9;color:var(--sun)}
+.big p{margin:12px 0 0;color:var(--soft)}
+.chest{font-family:Caveat,cursive;font-size:28px;color:var(--teal);margin-top:14px;display:block;transform:rotate(-3deg)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <p class="tag">Gi videre</p>
+      <h1 class="display">Du gir. <span>99 % går til folk i krise.</span></h1>
+      <p class="lead">Velg et beløp, gi rett til organisasjonene som jobber i verdens 20 verste kriser – og til regnskogen. Den siste prosenten havner i skattekista til Kezra.</p>
+      <div class="btns">
+        <a href="#hvor" class="pill b-sun">Regn ut gaven din →</a>
+        <a href="#org" class="pill b-ghost">Se organisasjonene</a>
+      </div>
+    </div>
+    <div class="big" aria-label="99 prosent">
+      <div class="n">99 %</div>
+      <p>av det du gir, går til nødhjelp og natur. Ingen mellommann, ingen gebyrer.</p>
+      <span class="chest">+ 1 % til skattekista. Ja, som i One Piece.</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.bc{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);background:var(--surface)}
+.bc .pl{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1}
+.bc h3{margin:0;font-size:22px}.bc p{margin:0;color:var(--muted)}
+.bc.win{background:var(--teal);color:var(--bg);border-color:var(--teal)}.bc.win p{color:#1E3B37}
+.meter{height:14px;border-radius:999px;background:#15121C33;overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--bg)}
+.bc:not(.win) .meter{background:#3A3346}.bc:not(.win) .meter i{background:var(--sun)}
+@media (max-width:900px){.best{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="best" class="wrap pad">
+  <p class="kicker" style="color:var(--teal)">Ærlig talt</p>
+  <h2 class="display h2">Hva hjelper mest?</h2>
+  <p style="max-width:760px;color:var(--soft);margin:16px 0 0">Å gi direkte er det beste du kan gjøre med pengene dine. Det eneste som slår det, er å jobbe ute i felt selv – og det krever kompetanse organisasjonene trenger.</p>
+  <div class="best">
+    <div class="bc win"><span class="pl">1</span><h3>Gi direkte</h3><p>Hele beløpet kommer fram. Gir du minst 500 kr i året til en organisasjon som er godkjent av Skatteetaten, får du fradrag – inntil 25 000 kr i året. Det gir omtrent 22 øre tilbake per krone.</p><div class="meter" aria-label="100 prosent fram"><i style="width:100%"></i></div></div>
+    <div class="bc"><span class="pl">2</span><h3>Bli fast giver</h3><p>En fast månedlig gave direkte til én organisasjon gjør at de kan planlegge. Det er ofte verdt mer enn en stor engangsgave.</p><div class="meter" aria-label="100 prosent fram"><i style="width:100%"></i></div></div>
+    <div class="bc"><span class="pl">+</span><h3>Bli med selv</h3><p>Har du fagbakgrunn – helse, logistikk, vann, teknikk – rekrutterer organisasjonene selv til feltarbeid. Uten det er penger mest til hjelp der ute, mens frivillig innsats her hjemme, som i Røde Kors eller med flyktninger, betyr mye.</p></div>
+  </div>
+  <p style="margin:18px 0 0;font-size:14px;color:var(--muted)">Kilde for fradrag: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/gave-og-arv/gave-til-frivillige-organisasjoner/" target="_blank" rel="noopener">Skatteetaten</a>. Sjekk at organisasjonen står på listen over godkjente gavemottakere.</p>
+</section>
+
+<style>
+#hvor{background:var(--paper);color:var(--bg)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start;margin-top:36px}
+.calc label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.calc output{color:#C2185B;font-family:Anton,Impact,sans-serif;font-size:28px}
+input[type=range]{width:100%;accent-color:#C2185B;height:32px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{font:inherit;font-weight:700;border:2px solid var(--bg);background:#fff;color:var(--bg);border-radius:999px;padding:10px 16px;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--bg);color:var(--sun)}
+.bar{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--bg);box-shadow:5px 5px 0 var(--bg)}
+.bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;transition:width .3s}
+.rows{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.rw{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:#fff;border-radius:14px;border:2px solid #15121C22}
+.rw b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px}
+.fine{margin:16px 0 0;font-size:14px;color:#5A5366}
+@media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hvor">
+  <div class="wrap pad">
+    <p class="kicker" style="color:#C2185B">Hvor går pengene</p>
+    <h2 class="display h2">Se hvor hver krone havner</h2>
+    <div class="calc">
+      <div>
+        <label for="amt">Du gir i måneden <output id="amtOut">100 kr</output></label>
+        <input id="amt" type="range" min="20" max="1000" step="10" value="100">
+        <div class="presets" id="presets"></div>
+        <p class="fine">Du gir direkte til organisasjonene, så ingen gebyrer forsvinner på veien. Er organisasjonen godkjent av Skatteetaten, kan du få skattefradrag.</p>
+      </div>
+      <div>
+        <div class="bar" id="bar" role="img" aria-label="Fordeling av beløpet"></div>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lst{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:36px;align-items:start}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.rank .no{font-family:Anton,Impact,sans-serif;font-size:28px;color:var(--pink);text-align:center}
+.rank li:first-child{border-color:var(--pink)}
+.rank strong{font-size:18px}
+.rank small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.rest{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rest span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.stat{background:var(--pink);color:var(--bg);border-radius:28px;padding:28px}
+.stat .n{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:1}
+.stat p{margin:6px 0 0;font-weight:500}
+.split{display:flex;height:22px;border-radius:999px;overflow:hidden;border:2px solid var(--bg);margin-top:14px}
+@media (max-width:900px){.lst{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="land" class="wrap pad">
+  <p class="kicker" style="color:var(--pink)">IRC Emergency Watchlist 2027</p>
+  <h2 class="display h2">De 20 landene der det haster mest i 2027</h2>
+  <p style="max-width:760px;color:var(--soft);margin:16px 0 0">Listen fra International Rescue Committee kom 15. desember 2026 og rangerer landene med størst risiko for nye eller forverrede humanitære kriser neste år.</p>
+  <div class="lst">
+    <div>
+      <ol class="rank" id="rank"></ol>
+      <p style="margin:22px 0 0;font-weight:700">Resten av listen (urangert)</p>
+      <div class="rest" id="rest"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="stat">
+        <div class="n">12 %</div><p>av verdens befolkning bor i disse 20 landene …</p>
+        <div class="split"><div style="width:12%;background:var(--bg)"></div><div style="flex:1;background:#fff"></div></div>
+      </div>
+      <div class="stat" style="background:var(--sun)">
+        <div class="n">80 %</div><p>… men her bor 80 % av alle som trenger humanitær hjelp: 189 millioner mennesker.</p>
+        <div class="split"><div style="width:80%;background:var(--bg)"></div><div style="flex:1;background:#fff"></div></div>
+      </div>
+      <p style="margin:0;font-size:14px;color:var(--muted)">Kilde: <a href="https://rescue.org/watchlist" target="_blank" rel="noopener">IRC Emergency Watchlist 2027</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#org{background:var(--surface)}
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.org{background:var(--bg);border:2px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.org .tagline{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+.org h3{margin:0;font-size:22px}
+.org p{margin:0;color:var(--muted);font-size:16px}
+.org a{margin-top:auto;align-self:flex-start;color:var(--bg);background:var(--teal);padding:10px 18px;font-size:15px}
+.org.tree{border-color:var(--teal)}
+.org.tree .tagline{color:var(--sun)}
+.org.me{border-style:dashed}
+.org.me .tagline{color:var(--pink)}
+@media (max-width:900px){.orgs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="org">
+  <div class="wrap pad">
+    <p class="kicker" style="color:var(--teal)">Organisasjonene</p>
+    <h2 class="display h2">Hvem som får pengene</h2>
+    <p style="max-width:760px;color:var(--soft);margin:16px 0 0">Trykk på knappen og gi rett til dem. Pengene går aldri via meg.</p>
+    <div class="orgs" id="orgs"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.st{border-top:4px solid var(--sun);padding-top:18px}
+.st .n{font-family:Anton,Impact,sans-serif;font-size:40px;color:var(--sun);line-height:1}
+.st h3{margin:8px 0 6px;font-size:20px}
+.st p{margin:0;color:var(--muted)}
+.log{margin-top:40px;background:var(--surface);border:2px dashed var(--line);border-radius:24px;padding:24px}
+.log table{width:100%;border-collapse:collapse;font-size:15px}
+.log th,.log td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.log th{color:var(--muted);font-weight:500}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.sum div{background:var(--bg);border-radius:16px;padding:14px}
+.sum b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px}
+.sum span{font-size:13px;color:var(--muted)}
+.ok{color:var(--teal)}.warn{color:var(--pink)}
+@media (max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="apent" class="wrap pad">
+  <p class="kicker" style="color:var(--sun)">Åpenhet</p>
+  <h2 class="display h2">Det jeg selv har gitt</h2>
+  <p style="max-width:760px;color:var(--soft);margin:16px 0 0">Pengene du gir, går rett til organisasjonene. Her viser jeg kvitteringene for det jeg gir selv.</p>
+  <div class="log" id="logg">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline">
+      <p style="margin:0;font-weight:700;font-size:20px">Kvitteringslogg – mine gaver</p>
+      <p style="margin:0;font-size:14px;color:var(--muted)" id="logNote"></p>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Dato</th><th>Type</th><th>Til</th><th>Beløp</th><th>Kvittering</th></tr></thead>
+      <tbody id="logRows"><tr><td colspan="5">Laster …</td></tr></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:#0E0C13;border-top:1px solid #2E2838">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:32px;padding-bottom:32px">
+    <p style="margin:0;font-size:14px;color:#A39BAE;max-width:760px">Kezra er ikke tilknyttet organisasjonene på denne siden og tar ikke imot penger på deres vegne. Kontakt: <a href="mailto:unqu0ersx@mozmail.com">unqu0ersx@mozmail.com</a></p>
+    <a href="index.html" class="pill b-ghost" style="font-size:15px;padding:10px 18px">← Tilbake til forsiden</a>
+  </div>
+</footer>
+
+<script>
+{
+const TOP = [
+  ["Sudan", "Øverst for fjerde år på rad – rekord. Verdens største humanitære krise."],
+  ["Jemen", ""], ["Etiopia", ""], ["Sør-Sudan", ""],
+  ["De okkuperte palestinske områdene", "Gaza og Vestbredden"],
+  ["DR Kongo", ""], ["Haiti", ""], ["Libanon", ""], ["Myanmar", ""], ["Somalia", ""]
+];
+const REST = ["Afghanistan", "Burkina Faso", "Kamerun", "Den sentralafrikanske republikk", "Tsjad", "Colombia", "Mali", "Niger", "Nigeria", "Ukraina"];
+const ORGS = [
+  ["Medisinsk nødhjelp", "Leger Uten Grenser", "Leger og sykepleiere i blant annet Sudan, Gaza og DR Kongo.", "https://legerutengrenser.no"],
+  ["Folk på flukt", "Flyktninghjelpen (NRC)", "Hjelper folk på flukt, og er til stede i de fleste landene på listen.", "https://www.flyktninghjelpen.no"],
+  ["Krig og katastrofer", "Røde Kors", "Nødhjelp og helse der krig og katastrofer rammer.", "https://www.rodekors.no"],
+  ["Vann og sanitær", "Kirkens Nødhjelp", "Rent vann, sanitær og nødhjelp.", "https://www.kirkensnodhjelp.no"],
+  ["Barn", "UNICEF Norge", "Barn og underernæring.", "https://www.unicef.no"],
+  ["Barn", "Redd Barna", "Beskytter barn i krig og kriser.", "https://www.reddbarna.no"],
+  ["Kvinner og jenter", "CARE Norge", "Nødhjelp med særlig vekt på kvinner og jenter.", "https://www.care.no"],
+  ["Laget listen", "International Rescue Committee", "Organisasjonen bak Watchlist, med team i alle de 20 landene.", "https://www.rescue.org"],
+  ["Natur og trær", "Regnskogfondet", "Beskytter regnskogen sammen med folk som bor der.", "https://www.regnskog.no", "tree"]
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+document.getElementById("rank").innerHTML = TOP.map(([n, d], i) => `<li><span class="no">${i + 1}</span><div><strong>${esc(n)}</strong>${d ? `<small>${esc(d)}</small>` : ""}</div></li>`).join("");
+document.getElementById("rest").innerHTML = REST.map((n) => `<span>${esc(n)}</span>`).join("");
+document.getElementById("orgs").innerHTML = ORGS.map(([t, n, d, u, k]) => `<div class="org${k ? " " + k : ""}"><span class="tagline">${esc(t)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><a class="pill" href="${u}" target="_blank" rel="noopener">Gi direkte →</a></div>`).join("") +
+  `<div class="org me"><span class="tagline">Den siste 1 %</span><h3>Skattekista</h3><p>Reising og utvikling av kezra.no. Den store skatten finner du ikke her – men kanskje på neste side.</p><a class="pill" href="skattekista.html" style="background:var(--pink)">Åpne kista →</a></div>`;
+
+const n = ORGS.length;
+const amt = document.getElementById("amt");
+const PRE = [50, 100, 250, 500];
+document.getElementById("presets").innerHTML = PRE.map((v) => `<button type="button" data-v="${v}">${v} kr</button>`).join("");
+const kr = (x) => (x < 10 ? x.toFixed(1).replace(".", ",") : Math.round(x)) + " kr";
+function draw() {
+  const a = +amt.value, give = a * 0.99, me = a * 0.01;
+  document.getElementById("amtOut").textContent = a + " kr";
+  document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === a));
+  document.getElementById("bar").innerHTML =
+    `<div style="width:99%;background:#3FE0C5;color:#15121C">Nødhjelp og natur</div>` +
+    `<div style="width:1%;min-width:12px;background:#FF5FA2"></div>`;
+  document.getElementById("rows").innerHTML = [
+    ["Til nødhjelp og natur (99 %)", give],
+    [`Til hver av de ${n} organisasjonene`, give / n],
+    ["Til skattekista (1 %)", me]
+  ].map(([t, v]) => `<div class="rw"><span>${t}</span><b>${kr(v)}</b></div>`).join("") +
+    `<a class="rw" href="skattekista.html" style="text-decoration:none;color:#15121C;background:#FFD447;border-color:#15121C"><span>Hvor går den siste prosenten?</span><b>→</b></a>`;
+}
+amt.addEventListener("input", draw);
+document.querySelectorAll("#presets button").forEach((b) => b.addEventListener("click", () => { amt.value = b.dataset.v; draw(); }));
+draw();
+
+// Kvitteringslogg: leser kvitteringer.csv (dato;type;mottaker;belop;kvittering)
+const TYPES = { ut: "Gave" };
+const parse = (txt) => txt.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).slice(1)
+  .map((l) => { const [dato, type, mottaker, belop, kvittering] = l.split(";").map((x) => (x || "").trim()); return { dato, type, mottaker, belop: parseFloat((belop || "0").replace(",", ".")) || 0, kvittering }; });
+const nok = (x) => x.toLocaleString("nb-NO", { maximumFractionDigits: 0 }) + " kr";
+function renderLog(rows, note) {
+  document.getElementById("logNote").textContent = note;
+  const ut = rows.filter((r) => r.type === "ut").reduce((a, r) => a + r.belop, 0);
+  const orgsN = new Set(rows.filter((r) => r.type === "ut").map((r) => r.mottaker)).size;
+  const last = rows.length ? rows[rows.length - 1].dato : "–";
+  document.getElementById("sum").innerHTML =
+    `<div><span>Gitt totalt</span><b>${nok(ut)}</b></div><div><span>Antall gaver</span><b>${rows.filter((r) => r.type === "ut").length}</b></div>` +
+    `<div><span>Organisasjoner</span><b>${orgsN}</b></div><div><span>Siste gave</span><b>${esc(last)}</b></div>`;
+  document.getElementById("logRows").innerHTML = rows.length ? rows.map((r) =>
+    `<tr><td>${esc(r.dato)}</td><td>${esc(TYPES[r.type] || r.type)}</td><td>${esc(r.mottaker)}</td><td>${nok(r.belop)}</td><td>${r.kvittering ? `<a href="${encodeURI(r.kvittering)}" target="_blank" rel="noopener">Se kvittering</a>` : "–"}</td></tr>`).join("")
+    : `<tr><td colspan="5">Ingen gaver ført ennå.</td></tr>`;
+}
+fetch("kvitteringer.csv", { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
+  .then((t) => renderLog(parse(t), "Hentes fra kvitteringer.csv"))
+  .catch(() => renderLog([], "Fant ikke kvitteringer.csv"));
+}
+</script>
+</body>
+</html>
