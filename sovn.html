@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Søvn – Kezra</title>
+<meta name="claude:search" content="Underside på Kezra om søvn, i mørk og leken neonstil. En personlig historie om å lære seg å sovne ved å forestille seg et trygt sted fra barndommen, med en enkel steg-for-steg-guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15121C;--surface:#221D2B;--line:#3A3346;--ink:#F6F1E9;--muted:#B9B1C4;--soft:#D9D2E2;--pink:#FF5FA2;--teal:#3FE0C5;--sun:#FFD447;--paper:#F6F1E9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}a:hover{color:#8FF0DE}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1.08}
+.h2{font-size:clamp(36px,4vw,56px)}
+.kicker{margin:0 0 10px;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.scribble{font-family:Caveat,cursive;font-size:28px;color:var(--teal);display:inline-block;transform:rotate(-4deg)}
+.pill{display:inline-block;text-decoration:none;font:inherit;font-weight:700;border-radius:999px;cursor:pointer;border:0}
+section.pad{padding-top:96px;padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:860px){.wrap{padding-left:20px;padding-right:20px}section.pad{padding-top:64px;padding-bottom:64px}}
+
+header{position:sticky;top:0;z-index:20;background:rgba(21,18,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2E2838}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{display:block;background:var(--paper);border-radius:14px;padding:4px 10px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--pink)}
+.logo img{display:block;height:48px;width:auto}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px;border-radius:999px}
+.menu a:hover{background:#2A2433;color:var(--ink)}
+.menu a[aria-current]{background:var(--pink);color:var(--bg);font-weight:700}
+
+.hero{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 78% 40%,#2B1F3D 0%,var(--bg) 62%)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-top:80px;padding-bottom:80px}
+.hero h1{font-size:clamp(46px,6.4vw,92px);max-width:780px}
+.hero h1 span{color:var(--teal)}
+.lead{margin:22px 0 0;font-size:20px;color:var(--soft);max-width:600px}
+.tag{display:inline-block;margin:0 0 18px;background:var(--pink);color:var(--bg);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:32px}
+.b-pink{background:var(--pink);color:var(--bg);font-size:17px;padding:16px 28px;box-shadow:4px 4px 0 var(--ink)}
+.b-pink:hover{color:var(--bg)}
+.b-ghost{color:var(--ink);font-size:17px;padding:14px 26px;border:2px solid var(--ink)}
+.b-ghost:hover{background:var(--ink);color:var(--bg)}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.sky .dot{animation:twinkle 4s ease-in-out infinite}
+
+.story{max-width:720px}
+.story p{margin:0 0 20px;color:var(--soft);font-size:19px;line-height:1.7}
+.story p:first-of-type::first-line{color:var(--ink);font-weight:500}
+.quote{margin:36px 0;padding:6px 0 6px 24px;border-left:4px solid var(--pink);font-size:24px;line-height:1.4;color:var(--ink);font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--bg);font:400 24px Anton,Impact,sans-serif;margin-bottom:16px}
+.steps li:nth-child(even)::before{background:var(--pink)}
+.steps h3{margin:0 0 8px;font-size:20px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+
+.note{margin-top:40px;padding:22px 26px;border-radius:20px;background:var(--surface);border:1px dashed var(--sun);color:var(--soft);max-width:720px}
+.note strong{color:var(--sun)}
+
+footer{border-top:1px solid #2E2838;padding:32px 0;color:var(--muted);font-size:15px}
+.fbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.fbar p{margin:0}
+.b-line{border:2px solid var(--line)}
+.b-line:hover{background:var(--ink);color:var(--bg)!important}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Hovedmeny">
+    <a href="index.html" class="logo" aria-label="Kezra – til forsiden"><img src="images/logo.png" alt="Kezra"></a>
+    <div class="menu">
+      <a href="index.html">← Forsiden</a>
+      <a href="#historien">Historien</a>
+      <a href="#slik">Slik gjør du det</a>
+      <a href="sammen.html">Sammen</a>
+      <a href="#top" aria-current="page">Søvn</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="tag">Søvn</p>
+    <h1 class="display">Jeg lærte å sove ved å <span>gå hjem til bestemor.</span></h1>
+    <p class="lead">Ikke på ordentlig, men i hodet. Et enkelt triks som gjorde det lett å sovne, og som ikke koster noe.</p>
+    <div class="btns">
+      <a href="#historien" class="pill b-pink">Les historien →</a>
+      <a href="#slik" class="pill b-ghost">Prøv selv</a>
+    </div>
+  </div>
+</section>
+
+<section id="historien" class="pad">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--pink)">Historien</p>
+    <h2 class="display h2" style="margin-bottom:32px">Et hus jeg aldri har sluttet å kjenne</h2>
+    <div class="story">
+      <p>Jeg har ikke alltid sovet godt. Når hodet først begynner å gå, er det vanskelig å skru det av, og jo mer jeg prøvde å sovne, jo våkrere ble jeg.</p>
+      <p>Det som hjalp var å slutte å prøve å sovne. I stedet begynte jeg å forestille meg at jeg var et annet sted. Et sted jeg kjenner så godt at hodet ikke trenger å tenke. For meg er det besteforeldrenes hjem fra da jeg var liten.</p>
+      <div class="quote">Jeg går inn døra, og kroppen vet at her er det trygt.</div>
+      <p>Jeg kjenner lukten, gulvet under føttene og lyset i rommet. Jeg ser hvor tingene stod. Jeg går rundt der, rolig og uten mål, til jeg har sovnet uten å ha merket når det skjedde.</p>
+      <p>Det fungerer fordi jeg gir hodet noe fredelig å gjøre i stedet for å la det grave i dagen i morgen. Det er et sted kroppen min allerede har lært er trygt, så den slapper av før jeg rekker å tenke på det.</p>
+      <p>Men det trenger ikke være et barndomshjem. Ikke alle har en barndom de vil tilbake til, og det er helt greit. Det kan være hvilket som helst sted du klarer å forestille deg og være i: en hytte du har besøkt én gang, en skog, en strand, et rom du har funnet på selv. For meg er det en minnetur. Andre trenger kanskje ikke minner i det hele tatt.</p>
+      <p>Da jeg vokste opp, telte man sauer. Jeg tror det er den samme ideen: gi hodet noe stille og kjedelig å holde på med. Noen klarer å se for seg et sted der det ikke skjer noe som helst, som en lang, tom vei, et rolig rom eller en gang de går sakte nedover, og det kan være nok. Poenget er at det ikke skal være spennende. Hodet skal ha noe å gjøre, men ikke noe å ha meninger om.</p>
+    </div>
+  </div>
+</section>
+
+<section id="slik" class="pad" style="background:#1A1622">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--teal)">Slik gjør du det</p>
+    <h2 class="display h2">Fire steg. Ingen app.</h2>
+    <ol class="steps">
+      <li><h3>Velg et sted</h3><p>Et hjem, en hytte, en skog, en strand, eller et sted du bare finner på. Det kan være et minne eller helt oppdiktet. Det viktigste er at det føles trygt, eller bare rolig og uten noe som drar i deg.</p></li>
+      <li><h3>Gå inn</h3><p>Se for deg at du står utenfor og går inn. Ta det sakte, helt til du står i døra og kjenner at du er der.</p></li>
+      <li><h3>Bruk sansene</h3><p>Hva lukter det av? Hvordan høres det ut? Hvordan føles gulvet, lyset og lufta? Jo flere detaljer, desto mindre plass blir det til tankene dine.</p></li>
+      <li><h3>Bare vær der</h3><p>Gå rundt, sett deg ned, se ut av vinduet. Ikke prøv å sovne. Mister du tråden, går du bare tilbake til døra og begynner på nytt.</p></li>
+    </ol>
+    <div class="note"><strong>Husk:</strong> Dette er min erfaring, ikke en fasit. Det tok noen netter før det satt, så gi det en ærlig uke.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fbar">
+    <p>Laget av Kezra i Trondheim, sammen med AI. Kontakt: <a href="mailto:unqu0ersx@mozmail.com">unqu0ersx@mozmail.com</a></p>
+    <a href="index.html" class="pill b-line" style="font-size:15px;padding:10px 18px;color:var(--ink)">← Tilbake til forsiden</a>
+  </div>
+</footer>
+
+<script>
+{
+const svg = document.getElementById('sky');
+const NS = 'http://www.w3.org/2000/svg';
+let seed = 7;
+const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 70; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('class', 'dot');
+  c.setAttribute('cx', (rnd() * 100) + '%');
+  c.setAttribute('cy', (rnd() * 100) + '%');
+  c.setAttribute('r', (0.6 + rnd() * 1.6).toFixed(1));
+  c.setAttribute('fill', rnd() > 0.7 ? '#FF5FA2' : '#F6F1E9');
+  c.style.animationDelay = (rnd() * 4).toFixed(2) + 's';
+  svg.appendChild(c);
+}
+}
+</script>
+</body>
+</html>
